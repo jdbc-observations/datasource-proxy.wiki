@@ -1,0 +1,181 @@
+How to configure datasource-proxy.
+
+---
+
+- [Logging: jdbc call and query info](#setup_1)
+- [Logging: jdbc statistics per web request](#setup_2)
+- [Use multiple datasource](#setup_3)
+- [Use multiple listeners](#setup_4)
+- [Programmatically construct](#setup_5)
+- [Using statistics information](#setup_6)
+- [Clear statistics information end of the request](#setup_7)
+- [Use spring bean name/id as datasource name](#setup_8)
+- [Use custom tags](#setup_9)
+- [Use JNDI](#setup_10)
+
+
+---
+<a name="setup_1"/>
+# Logging: jdbc call and query info
+
+Using Log4j or SLF4J, you can log query execution time and all database calls with real query parameters.
+
+## setting
+```xml
+  <bean id="dataSource" class="net.ttddyy.dsproxy.support.ProxyDataSource">
+    <property name="dataSource" ref="[ACTUAL DATASOURCE BEAN]"/>
+    <property name="listener">
+      <bean class="net.ttddyy.dsproxy.listener.CommonsQueryLoggingListener">
+        <property name="logLevel" value="INFO"/> <!-- Default DEBUG -->
+      </bean>
+    </property>
+  </bean>
+```
+_use "net.ttddyy.dsproxy.listener.SLF4JQueryLoggingListener"_ class for SLF4J
+
+## log output
+```
+Time:2 Num:1 Query:{[select id, name from emp where id = ?][1]}
+Time:1 Num:1 Query:{[insert into emp ( id, name ) values (?, ?);][2, bar]}
+```
+- Time : milliseconds to execute the database call
+- Num : num of queries to the call. (batch statement will execute multiple queries at once)
+- Query : query statement and parameters.
+    When prepared statement is used, parameters bound to the query are displayed in subsequent brackets separated by comma.
+
+
+---
+
+<a name="setup_2"/>
+# Logging: jdbc statistics per web request
+log statistical data of all jdbc call during a http request-response lifecycle. (per datasource)
+
+metrics:
+- total database execution time
+- number of database call
+- number of queries per type(select, update, insert, delete, and other)
+
+There are three types of support classes for each Log4j and SLF4J.
+- [Servlet Filter](#setup_2_servlet-filter)
+- [Servlet Request Listener](#setup_2_servlet-request-listener)
+- [Spring HandlerInterceptor](#setup_2_spring-mvc)
+
+Additionally, you can access this metrics information stored in thread local by:
+```java
+  QueryCountHolder.get("datasource_name");
+```
+
+## setting
+
+common setting:
+```xml
+  <bean id="dataSource" class="net.ttddyy.dsproxy.support.ProxyDataSource">
+    <property name="dataSource" ref="[ACTUAL DATASOURCE BEAN]"/>
+    <property name="listener">
+      <bean class="net.ttddyy.dsproxy.listener.DataSourceQueryCountListener"/>
+    </property>
+  </bean>
+```
+<a name="setup_2_servlet-filter"/>
+### By Servlet Filter
+
+web.xml
+```xml
+  <filter>
+    <filter-name>queryCountFilter</filter-name>
+    <filter-class>net.ttddyy.dsproxy.support.CommonsQueryCountLoggingFilter</filter-class>
+    <init-param>  <!-- OPTIONAL -->
+      <param-name>clearQueryCounter</param-name>
+      <param-value>true</param-value>
+    </init-param>
+    <init-param>  <!-- OPTIONAL -->
+      <param-name>logLevel</param-name>
+      <param-value>INFO</param-value>
+    </init-param>
+  </filter>
+```
+_use "net.ttddyy.dsproxy.support.SLF4JQueryCountLoggingFilter"_ for SLF4J
+
+
+<a name="setup_2_servlet-request-listener"/>
+### By Servlet Request Listener
+
+web.xml
+
+```xml
+  <context-param>  <!-- OPTIONAL -->
+    <param-name>queryCountCommonsLogLevel</param-name>
+    <param-value>INFO</param-value>
+  </context-param>
+
+  <listener>
+    <listener-class>net.ttddyy.dsproxy.support.CommonsQueryCountLoggingRequestListener</listener-class>
+  </listener>
+```
+_use "net.ttddyy.dsproxy.support.SLF4JQueryCountLoggingRequestListener"_ for SLF4J
+
+
+<a name="setup_2_spring-mvc"/>
+### By HandlerInterceptor (spring-mvc)
+
+servlet-context.xml
+```xml
+  <bean id="urlMapping" class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
+    <property name="urlMap">
+      <map>
+        <entry key="*" value-ref="someController"/>
+      </map>
+    </property>
+    <property name="interceptors">
+      <bean class="net.ttddyy.dsproxy.support.CommonsQueryCountLoggingHandlerInterceptor">
+        <property name="clearQueryCounter" value="true"/> <!-- OPTIONAL -->
+      </bean>
+    </property>
+  </bean>
+```
+_use "net.ttddyy.dsproxy.support.SLF4JQueryCountLoggingHandlerInterceptor"_ for SLF4J
+
+
+## log output
+```
+ElapsedTime:12 Call:7 Query:7 (Select:3 Insert:2 Update:1 Delete:0 Other:1)
+```
+- ElapsedTime : total query execution time
+- Call : number of database call
+- Query : total number of queries and types
+
+---
+
+<a name="setup_3"/>
+# Use multiple datasource
+
+Set "dataSourceName" to each ProxyDataSource instance.
+
+Statistics will be accumulated among same name ProxyDataSource instances.
+
+## setting
+```xml
+  <bean id="dataSourceFoo" class="net.ttddyy.dsproxy.support.ProxyDataSource">
+    <property name="dataSource" ref="[ACTUAL DATASOURCE BEAN]"/>
+    <property name="dataSourceName" value="ds-foo"/>
+    <property name="listener" ref="listener"/>
+  </bean>
+
+  <bean id="dataSourceBar" class="net.ttddyy.dsproxy.support.ProxyDataSource">
+    <property name="dataSource" ref="[ANOTHER ACTUAL DATASOURCE BEAN]"/>
+    <property name="dataSourceName" value="ds-bar"/>
+    <property name="listener">
+      <bean class="net.ttddyy.dsproxy.listener.DataSourceQueryCountListener"/>
+    </property>
+  </bean>
+```
+
+##log example
+```
+DataSource:ds-foo ElapsedTime:1 Call:1 Query:1 (Select:1 Insert:0 Update:0 Delete:0 Other:0)
+DataSource:ds-bar ElapsedTime:12 Call:7 Query:7 (Select:3 Insert:2 Update:1 Delete:0 Other:1)
+```
+
+---
+
+
