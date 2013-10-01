@@ -300,3 +300,78 @@ web.xml
     <listener-class>net.ttddyy.dsproxy.support.QueryCounterClearServletRequestListener</listener-class>
   </listener>
 ```
+
+---
+
+<a name="setup_8"/>
+# Use spring bean name/id as datasource name
+
+Use BeanNameProxyDataSource class. This class implements "org.springframework.beans.factory.BeanNameAware" interface and uses bean name/id to its datasourceName unless explicitly dataSourceName is specified.
+
+## setting
+
+```xml
+  <bean id="dataSourceProxy" class="net.ttddyy.dsproxy.support.BeanNameProxyDataSource">
+    <property name="dataSource" ref="[ACTUAL DATASOURCE BEAN]"/>
+    <property name="listener" ref="listeners"/>
+  </bean>
+```
+
+## log sample
+
+```sql
+ DataSource:dataSourceProxy ElapsedTime:12 Call:7 Query:7 (Select:3 Insert:2 Update:1 Delete:0 Other:1)
+```
+
+---
+
+<a name="setup_9"/>
+# Use custom tags
+
+taglibs to display statistics data in jsp.
+
+Declare custom tag:
+
+```jsp
+<%@ taglib prefix="dsp" uri="http://www.ttddyy.net/dsproxy/tags" %>
+```
+
+When datasource is not specfied, total number of each datasource will be displayed.
+
+```jsp
+ <dsp:metrics metric="select"/>
+ <dsp:metrics metric="update"/>
+ <dsp:metrics metric="insert"/>
+ <dsp:metrics metric="delete"/>
+ <dsp:metrics metric="other"/>
+ <dsp:metrics metric="total"/>
+ <dsp:metrics metric="call"/>
+ <dsp:metrics metric="failure"/>
+ <dsp:metrics metric="elapsedTime"/>
+```
+
+Specific datasource
+
+```jsp
+ <dsp:metrics metric="select" dataSource="FOO"/>
+ <dsp:metrics metric="update" dataSource="FOO"/>
+ <dsp:metrics metric="insert" dataSource="FOO"/>
+ <dsp:metrics metric="delete" dataSource="FOO"/>
+ <dsp:metrics metric="other" dataSource="FOO"/>
+ <dsp:metrics metric="total" dataSource="FOO"/>
+ <dsp:metrics metric="call" dataSource="FOO"/>
+ <dsp:metrics metric="failure" dataSource="FOO"/>
+ <dsp:metrics metric="elapsedTime" dataSource="FOO"/>
+```
+
+---
+
+<a name="setup_10"/>
+# Use JNDI
+
+JNDI supports classes:
+
+- net.ttddyy.dsproxy.support.jndi.JndiProxyDataSource
+- net.ttddyy.dsproxy.support.jndi.JndiProxyDataSourceFactory
+
+---
