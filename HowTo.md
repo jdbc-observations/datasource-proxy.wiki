@@ -5,8 +5,8 @@ How to configure datasource-proxy.
 - [Use multiple datasource](#setup_3)
 - [Use multiple listeners](#setup_4)
 - [Construct ProxyDataSource programmatically](#setup_5)
-- [Using statistics information](#setup_6)
-- [Clear statistics information end of the request](#setup_7)
+- [Use statistical information](#setup_6)
+- [Clear statistical information at the end of the request](#setup_7)
 - [Use spring bean name/id as datasource name](#setup_8)
 - [Use custom tags](#setup_9)
 - [Use JNDI](#setup_10)
@@ -227,6 +227,20 @@ ChainListener implements QueryExecutionListener interface and delegates call to 
     proxyDS.setDataSource(dataSource);
     proxyDS.setListener(chainListener);
     proxyDS.setDataSourceName("MyDataSource");
+```
+
+---
+<a name="setup_6"/>
+# Use statistical information
+
+## how to
+
+jdbc statistics is stored in thread local variable. You can retrieve it by following method.
+
+You may need to clean up thread local variable.
+
+```java
+QueryCountHolder.get()
 ```
 
 ---
