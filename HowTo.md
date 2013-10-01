@@ -4,7 +4,7 @@ How to configure datasource-proxy.
 - [Logging: jdbc statistics per web request](#setup_2)
 - [Use multiple datasource](#setup_3)
 - [Use multiple listeners](#setup_4)
-- [Programmatically construct](#setup_5)
+- [Construct ProxyDataSource programmatically](#setup_5)
 - [Using statistics information](#setup_6)
 - [Clear statistics information end of the request](#setup_7)
 - [Use spring bean name/id as datasource name](#setup_8)
@@ -177,3 +177,56 @@ DataSource:ds-bar ElapsedTime:12 Call:7 Query:7 (Select:3 Insert:2 Update:1 Dele
 ---
 
 
+<a name="setup_4"/>
+# Use multiple datasource
+
+ChainListener implements QueryExecutionListener interface and delegates call to its child listeners.
+
+## setting
+```xml
+  <bean id="dataSource" class="net.ttddyy.dsproxy.support.ProxyDataSource">
+    <property name="dataSource" ref="[ACTUAL DATASOURCE BEAN]"/>
+    <property name="listener" ref="listeners"/>
+  </bean>
+
+  <bean id="listeners" class="net.ttddyy.dsproxy.listener.ChainListener">
+    <property name="listeners">
+      <list>
+        <bean class="net.ttddyy.dsproxy.listener.CommonsQueryLoggingListener"/>
+        <bean class="net.ttddyy.dsproxy.listener.DataSourceQueryCountListener"/>
+      </list>
+    </property>
+  </bean>
+```
+
+---
+
+
+<a name="setup_5"/>
+# Construct ProxyDataSource programmatically
+
+"net.ttddyy.dsproxy.support.ProxyDataSource" is a POJO which implements "DataSource" interface.
+
+## sample
+```java
+    // Retrieve real datasource such as looking up JNDI
+    //   DataSource dataSource = (DataSource)((new InitialContext()).lookup("java:comp/env/ref/ds"));
+    //
+
+    // prepare multiple listeners
+    CommonsQueryLoggingListener commonsQueryLoggingListener= new CommonsQueryLoggingListener();
+    DataSourceQueryCountListener dataSourceQueryCountListener= new DataSourceQueryCountListener();
+
+    // use ChainListener to execute multiple listeners
+    ChainListener chainListener = new ChainListener();
+    chainListener.addListener(commonsQueryLoggingListener);
+    chainListener.addListener(dataSourceQueryCountListener);
+
+    // craete proxy datasource
+    ProxyDataSource proxyDS = new ProxyDataSource();
+    proxyDS.setDataSource(dataSource);
+    proxyDS.setListener(chainListener);
+    proxyDS.setDataSourceName("MyDataSource");
+```
+
+---
