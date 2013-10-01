@@ -59,3 +59,5 @@ For specific datasource
 <dsp:metrics metric="select" dataSource="foo"/>
 <dsp:metrics metric="elapsedTime" dataSource="bar"/>
 ```
+
+*[>> more configurations](https://github.com/ttddyy/datasource-proxy/wiki/HowTo)*
