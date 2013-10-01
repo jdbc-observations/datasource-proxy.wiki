@@ -1,7 +1,5 @@
 How to configure datasource-proxy.
 
----
-
 - [Logging: jdbc call and query info](#setup_1)
 - [Logging: jdbc statistics per web request](#setup_2)
 - [Use multiple datasource](#setup_3)
