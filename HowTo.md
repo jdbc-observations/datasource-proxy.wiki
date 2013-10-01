@@ -244,3 +244,59 @@ QueryCountHolder.get()
 ```
 
 ---
+<a name="setup_7"/>
+# Clear statistical information at the end of the request
+
+At the end of the request-response lifecycle, thread local statistics needs to be cleaned up since web container usually reuses thread. Without resetting thread local value, statistics information might be mixed up in future requests.
+
+If "~QueryCountLogging~" classes are already configured to use, you don't need to add following configuration. "~QueryCountLogging~" classes clean up thread local variable by default.
+
+## setting
+
+To clean up statistics, you can use one of following classes.
+
+- QueryCounterClearFilter (servlet-filter)
+- QueryCounterClearHandlerInterceptor (spring-mvc)
+- QueryCounterClearServletRequestListener (servlet-request-listener)
+
+### QueryCounterClearFilter (servlet-filter)
+
+web.xml
+
+```xml
+  <filter>
+    <filter-name>queryCounterClearFilter</filter-name>
+    <filter-class>net.ttddyy.dsproxy.support.QueryCounterClearFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>queryCounterClearFilter</filter-name>
+    <servlet-name>....</servlet-name>
+  </filter-mapping>
+```
+
+### QueryCounterClearHandlerInterceptor (spring-mvc)
+
+servlet-context.xml
+
+```xml
+  <bean id="urlMapping" class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
+    <property name="urlMap">
+      <map>
+        <entry key="*" value-ref="someController"/>
+      </map>
+    </property>
+    <property name="interceptors">
+      <bean class="net.ttddyy.dsproxy.support.QueryCounterClearHandlerInterceptor"/>
+    </property>
+  </bean>
+```
+
+### QueryCounterClearServletRequestListener (servlet-request-listener)
+
+web.xml
+
+```xml
+  <listener>
+    <listener-class>net.ttddyy.dsproxy.support.QueryCounterClearServletRequestListener</listener-class>
+  </listener>
+```
