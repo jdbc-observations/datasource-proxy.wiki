@@ -1,8 +1,4 @@
 
-# datasource-proxy
-
-## About
-
 **_datasource-proxy_** provides proxy classes to intercept executing queries.
 
 Each query and parameters are accessible to the listeners as well as performance and statistic metrics. Listener API supports custom logic injection before/after query execution.
