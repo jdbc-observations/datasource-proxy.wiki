@@ -1,4 +1,3 @@
-
 - [logging support](#feature_1)
 - [collect query metrics](#feature_2)
 - [web application support](#feature_3)
