@@ -7,3 +7,27 @@ java5+ for runtime.
 For development, JDK7 is required to be compatible with JDBC4.1 API(from java7).
 
 In compilation phase, target is set to 1.5, thus distribution(jar file) runs with java5+.
+
+---
+
+# Release
+for my reminder
+
+## Javadoc
+```sh
+> git clone git@github.com:ttddyy/datasource-proxy.git
+> cd datasource-proxy
+
+# generate javadoc
+> git checkout [VERSION_TAG]
+> JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.7.0_07.jdk/Contents/Home mvn javadoc:javadoc
+
+# add javadoc to github pages
+> git checkout gh-pages
+> cp -R target/site/apidocs javadoc/v[VERSION]
+> git add javddoc/v[VERSION]
+> git commit -m "..."
+> git push
+```
+
+
