@@ -1,3 +1,3 @@
 Welcome to the datasource-proxy wiki!
 
-* [Development](https://github.com/ttddyy/datasource-proxy/wiki/Development)
+_[>> List of Pages](https://github.com/ttddyy/datasource-proxy/wiki/_pages)_
