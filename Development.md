@@ -27,7 +27,7 @@ for my reminder
 > cp -R target/site/apidocs javadoc/v[VERSION]
 > git add javddoc/v[VERSION]
 > git commit -m "..."
-> git push
+> git push  # or git push origin gh-pages
 ```
 
 
