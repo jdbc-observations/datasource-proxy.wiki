@@ -10,7 +10,7 @@ How to configure datasource-proxy.
 - [Use spring bean name/id as datasource name](#setup_8)
 - [Use custom tags](#setup_9)
 - [Use JNDI](#setup_10)
-
+- [Transform/Replace query statement and/or parameters](#setup_11)
 
 ---
 <a name="setup_1"/>
@@ -373,5 +373,30 @@ JNDI supports classes:
 
 - net.ttddyy.dsproxy.support.jndi.JndiProxyDataSource
 - net.ttddyy.dsproxy.support.jndi.JndiProxyDataSourceFactory
+
+---
+
+<a name="setup_11"/>
+# Transform/Replace query statement and/or parameters
+
+This feature is available since version 1.2.
+
+- For transforming query statement, implement _"net.ttddyy.dsproxy.transform.QueryTransformer"_ interface.
+- For transforming query parameters, implement _"net.ttddyy.dsproxy.transform.ParameterTransformer"_ interface.
+
+## setting example
+```xml
+<bean id="dataSource" class="net.ttddyy.dsproxy.support.ProxyDataSource">
+  <property name="dataSource" ref="[ACTUAL DATASOURCE BEAN]"/>
+  <property name="interceptorHolder" ref="interceptorHolder"/>
+</bean>
+
+<bean id="interceptorHolder" class="net.ttddyy.dsproxy.proxy.InterceptorHolder">
+  <property name="queryTransformer" ref="[YOUR QUERY TRANSFORMER IMPL BEAN]"/>  <!-- optional -->
+  <property name="parameterTransformer" ref="[YOUR QUERY PARAMETER TRANSFORMER IMPL BEAN]"/>  <!-- optional -->
+  <property name="listener" ref="[YOUR QUERY-EXECUTION-LISTENER IMPL BEAN]"/>  <!-- optional -->
+</bean>
+```
+
 
 ---
