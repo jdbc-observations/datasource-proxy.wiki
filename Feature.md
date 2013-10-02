@@ -66,4 +66,11 @@ In code, you can access this metrics stored in thread local:
 <a name="feature_6"/>
 ## query and parameter replacement (since 1.2)
 
+Since version 1.2, **QueryTransformer** and **ParameterTransformer** allows you to modify executing query statement and/or parameters.
+They can be injected to the ProxyDataSource.
+
+- _"net.ttddyy.dsproxy.transform.QueryTransformer"_ interface
+- _"net.ttddyy.dsproxy.transform.ParameterTransformer"_ interface
+
+[Please reference sample configuration.](https://github.com/ttddyy/datasource-proxy/wiki/Detailed-Configuration#wiki-setup_11)
 
