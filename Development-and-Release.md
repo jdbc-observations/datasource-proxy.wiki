@@ -87,8 +87,44 @@ pub   2048R/[KEY_ID] 2013-10-04
 - use JIRA _(https://issues.sonatype.org)_ ID and pass.
 
 
+## Release procedure
+
+```shell
+> git clone git@github.com:ttddyy/datasource-proxy.git dsp-release
+> cd dsp-release
+> git config user.email tadaya@ttddyy.net
+> git config user.name "Tadaya Tsuyukubo"
+> JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.7.0_07.jdk/Contents/Home mvn release:prepare
+> JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.7.0_07.jdk/Contents/Home mvn release:perform
+```
+
+**javadoc**
+```shell
+> git checkout gh-pages
+> cp -R target/apidocs javadoc/v[VERSION]
+> git add javddoc/v[VERSION]
+> git commit -m "..."
+> git push
+```
+
+### release to maven central
+- login to https://oss.sonatype.org
+- click "Staging Repositories"
+- find a repository which was created by `mvn release:perform`
+    - the repository name should be something like "netttddyy-..."
+    - the repository contains newly uploaded artifacts
+- select the repository
+- "Close" the repository
+- refresh from the left bar "Staging Repositories"
+- select the repository
+- "Release" the repository (after released, it'll be synced to the central repository in few hours)
+    - email will be sent
+    - check the maven central search page : http://search.maven.org/#search|ga|1|net.ttddyy
 
 ## Javadoc
+
+to publish javadoc only.
+
 ```sh
 > git clone git@github.com:ttddyy/datasource-proxy.git
 > cd datasource-proxy
