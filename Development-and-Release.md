@@ -55,6 +55,10 @@ pub   2048R/[KEY_ID] 2013-10-04
 > gpg --keyserver hkp://pool.sks-keyservers.net --send-keys [KEY_ID]
 ```
 
+**Reference**
+- sonatype document : https://docs.sonatype.org/display/Repository/How+To+Generate+PGP+Signatures+With+Maven
+
+
 ## settings.xml configuration
 
 - need to provide credential for sonatype's staging repository
@@ -89,6 +93,10 @@ pub   2048R/[KEY_ID] 2013-10-04
 
 ## Release procedure
 
+- sonatype user guide: https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide
+- sonatype JIRA my account: https://issues.sonatype.org/browse/OSSRH-3541
+
+**commands**
 ```shell
 > git clone git@github.com:ttddyy/datasource-proxy.git dsp-release
 > cd dsp-release
