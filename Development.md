@@ -55,6 +55,38 @@ pub   2048R/[KEY_ID] 2013-10-04
 > gpg --keyserver hkp://pool.sks-keyservers.net --send-keys [KEY_ID]
 ```
 
+## settings.xml configuration
+
+- need to provide credential for sonatype's staging repository
+
+**add to `~/.m2/settings.xml`**
+```xml
+<settings>
+  ...
+  <servers>
+
+    <!-- for release version staging -->
+    <server>
+      <id>sonatype-nexus-staging</id>
+      <username>your-jira-id</username>
+      <password>your-jira-pwd</password>
+    </server>
+
+    <!-- for snapshot -->
+    <server>
+      <id>sonatype-nexus-snapshots</id>
+      <username>your-jira-id</username>
+      <password>your-jira-pwd</password>
+    </server>
+
+  </servers>
+  ...
+</settings>
+```
+
+- use JIRA _(https://issues.sonatype.org)_ ID and pass.
+
+
 
 ## Javadoc
 ```sh
@@ -72,4 +104,3 @@ pub   2048R/[KEY_ID] 2013-10-04
 > git commit -m "..."
 > git push  # or git push origin gh-pages
 ```
-
