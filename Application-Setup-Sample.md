@@ -60,4 +60,4 @@ For specific datasource
 <dsp:metrics metric="elapsedTime" dataSource="bar"/>
 ```
 
-*[>> more configurations](https://github.com/ttddyy/datasource-proxy/wiki/HowTo)*
+*[>> more configurations](https://github.com/ttddyy/datasource-proxy/wiki/Detailed-Configuration)*
