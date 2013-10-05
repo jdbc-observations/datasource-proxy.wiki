@@ -7,12 +7,12 @@ Replacing query and parameters are also now supported.(since v1.2)
 
 ## Feature
 
-- [logging support](#)
-- [collect query metrics](#)
-- [web application support](#)
-- [spring-ramework friendly](#)
-- [inject custom logic before/after query execution](#)
-- [query and parameter replacement (since 1.2)](#)
+- [logging support](https://github.com/ttddyy/datasource-proxy/wiki/Feature#wiki-feature_1)
+- [collect query metrics](https://github.com/ttddyy/datasource-proxy/wiki/Feature#wiki-feature_2)
+- [web application support](https://github.com/ttddyy/datasource-proxy/wiki/Feature#wiki-feature_3)
+- [spring-ramework friendly](https://github.com/ttddyy/datasource-proxy/wiki/Feature#wiki-feature_4)
+- [inject custom logic before/after query execution](https://github.com/ttddyy/datasource-proxy/wiki/Feature#wiki-feature_5)
+- [query and parameter replacement (since 1.2)](https://github.com/ttddyy/datasource-proxy/wiki/Feature#wiki-feature_6)
 
 
 ## Logging Example
