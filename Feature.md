@@ -72,6 +72,7 @@ They can be injected to the ProxyDataSource.
 - _"net.ttddyy.dsproxy.transform.QueryTransformer"_ interface
 - _"net.ttddyy.dsproxy.transform.ParameterTransformer"_ interface
 
-_[>> Please reference sample configuration.](https://github.com/ttddyy/datasource-proxy/wiki/Detailed-Configuration#wiki-setup_11)_
+_[>> Please reference sample configuration.][replacement-config]_
 
 ---
+[replacement-config]: https://github.com/ttddyy/datasource-proxy/wiki/Detailed-Configuration#wiki-setup_11
