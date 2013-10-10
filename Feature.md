@@ -1,7 +1,7 @@
 - [logging support](#feature_1)
 - [collect query metrics](#feature_2)
 - [web application support](#feature_3)
-- [spring-ramework friendly](#feature_4)
+- [spring-framework friendly](#feature_4)
 - [inject custom logic before/after query execution](#feature_5)
 - [query and parameter replacement (since 1.2)](#feature_6)
 
@@ -54,8 +54,19 @@ In code, you can access this metrics stored in thread local:
 
 ---
 <a name="feature_4"/>
-## spring-ramework friendly
+## spring-framework friendly
 
+POJO based architecture.
+
+spring-framework supported classes:
+- net.ttddyy.dsproxy.support.BeanNameProxyDataSource
+- net.ttddyy.dsproxy.support.DataSourceProxyNativeJdbcExtractor
+- net.ttddyy.dsproxy.support.ProxyConnectionAdvice (AOP)
+
+spring-mvc:
+- net.ttddyy.dsproxy.support.CommonsQueryCountLoggingHandlerInterceptor
+- net.ttddyy.dsproxy.support.QueryCounterClearHandlerInterceptor
+- net.ttddyy.dsproxy.support.SLF4JQueryCountLoggingHandlerInterceptor
 
 ---
 <a name="feature_5"/>
