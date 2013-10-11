@@ -178,7 +178,7 @@ DataSource:ds-bar ElapsedTime:12 Call:7 Query:7 (Select:3 Insert:2 Update:1 Dele
 
 
 <a name="setup_4"/>
-# Use multiple datasource
+# Use multiple listeners
 
 ChainListener implements QueryExecutionListener interface and delegates call to its child listeners.
 
