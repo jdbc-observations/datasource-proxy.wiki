@@ -51,6 +51,36 @@ In code, you can access this metrics stored in thread local:
 <a name="feature_3"/>
 ## web application support
 
+### Http lifecycle(request-response) support
+JDBC call statistics per request-response (per datasource).  
+There are three types of support classes for each Log4j and SLF4J.
+- Servlet Filter
+- Servlet Request Listner
+- Spring HandlerInterceptor
+
+```sql
+ElapsedTime:12 Call:7 Query:7 (Select:3 Insert:2 Update:1 Delete:0 Other:1)
+```
+metrics:
+- total database execution time
+- number of database call
+- number of queries per type(select, update, insert, delete, and other) 
+
+Additionally, you can access this metrics information stored in thread local. 
+
+### Custom Tag(taglib) support
+
+taglibs to display statistics data in jsp. 
+
+```jsp
+<%@ taglib prefix="dsp" uri="http://www.ttddyy.net/dsproxy/tags" %>
+
+<dsp:metrics metric="select"/>  - Select
+<dsp:metrics metric="update" dataSource="FOO" />  - Num of update queries for datasource FOO
+<dsp:metrics metric="total"/>  - Total Queries
+<dsp:metrics metric="call"/>  - Num of DB Call
+<dsp:metrics metric="elapsedTime"/>  - Total TIme
+```
 
 ---
 <a name="feature_4"/>
