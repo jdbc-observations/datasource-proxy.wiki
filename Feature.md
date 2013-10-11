@@ -103,6 +103,19 @@ spring-mvc:
 <a name="feature_5"/>
 ## inject custom logic before/after query execution
 
+Implement **QueryExecutionListener** interface and inject to **ProxyDataSource** bean.
+
+```java
+public interface QueryExecutionListener {
+    void beforeQuery(ExecutionInfo execInfo, List<QueryInfo> queryInfoList);
+    void afterQuery(ExecutionInfo execInfo, List<QueryInfo> queryInfoList);
+}
+
+```
+
+When you want to inject multiple listener beans, you can use **ChainListener** to hold them together.
+
+_[>> configuration][multi-listener-config]_
 
 ---
 <a name="feature_6"/>
@@ -117,4 +130,5 @@ They can be injected to the ProxyDataSource.
 _[>> Please reference sample configuration.][replacement-config]_
 
 ---
+[multi-listener-config]: https://github.com/ttddyy/datasource-proxy/wiki/Detailed-Configuration#wiki-setup_4
 [replacement-config]: https://github.com/ttddyy/datasource-proxy/wiki/Detailed-Configuration#wiki-setup_11
