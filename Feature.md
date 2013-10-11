@@ -56,7 +56,8 @@ In code, you can access this metrics stored in thread local:
 <a name="feature_4"/>
 ## spring-framework friendly
 
-POJO based architecture.
+POJO based architecture.  
+Support spring 2.5.x above. (works with 3.2.x)
 
 spring-framework supported classes:
 - net.ttddyy.dsproxy.support.BeanNameProxyDataSource
