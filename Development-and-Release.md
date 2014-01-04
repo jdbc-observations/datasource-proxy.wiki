@@ -121,6 +121,7 @@ pub   2048R/[KEY_ID] 2013-10-04
 > git commit -m "..."
 > git push
 ```
+- [create project webpage (gh-pages branch)](https://help.github.com/articles/creating-project-pages-manually)
 
 ### release to maven central
 - login to https://oss.sonatype.org
