@@ -102,7 +102,14 @@ pub   2048R/[KEY_ID] 2013-10-04
 > cd dsp-release
 > git config user.email tadaya@ttddyy.net
 > git config user.name "Tadaya Tsuyukubo"
+
+# first check with dry run
+> JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.7.0_07.jdk/Contents/Home mvn release:prepare -DdryRun=true
+
+# this will create commits in github
 > JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.7.0_07.jdk/Contents/Home mvn release:prepare
+
+# upload artifacts to sonatype
 > JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.7.0_07.jdk/Contents/Home mvn release:perform
 ```
 
