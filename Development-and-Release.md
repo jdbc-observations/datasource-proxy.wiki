@@ -105,6 +105,7 @@ pub   2048R/[KEY_ID] 2013-10-04
 
 # first check with dry run
 > JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.7.0_07.jdk/Contents/Home mvn release:prepare -DdryRun=true
+> JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.7.0_07.jdk/Contents/Home mvn release:clean
 
 # this will create commits in github
 > JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.7.0_07.jdk/Contents/Home mvn release:prepare
