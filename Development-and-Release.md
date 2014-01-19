@@ -90,6 +90,27 @@ pub   2048R/[KEY_ID] 2013-10-04
 
 - use JIRA _(https://issues.sonatype.org)_ ID and pass.
 
+### for Bintray
+add this to setting.xml
+
+```xml
+  <server>
+    <id>bintray</id>
+    <username>[MY_BINTRAY_USERNAME]</username>
+    <password>[MY_API_KEY]</password>
+  </server>
+```
+
+add "distributionManagement" to pom.xml
+```xml
+  <distributionManagement>
+    <repository>
+      <id>bintray</id>
+      <url>https://api.bintray.com/maven/[MY_BINTRAY_USERNAME]/maven/[ARTIFACT_NAME]</url>
+    </repository>
+  </distributionManagement>
+```
+\* Reference "set me up" help on bintray's repository setup page.
 
 ## Release procedure
 
