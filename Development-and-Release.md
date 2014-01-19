@@ -159,6 +159,11 @@ add "distributionManagement" to pom.xml
     - email will be sent
     - check the maven central search page : http://search.maven.org/#search|ga|1|net.ttddyy
 
+### publish bintray
+
+goto bintray and publish uploaded artifact.
+
+
 ## Javadoc
 
 to publish javadoc only.
