@@ -87,7 +87,7 @@ taglibs to display statistics data in jsp.
 ## spring-framework friendly
 
 POJO based architecture.  
-Support spring 2.5.x above. (works with 3.2.x)
+Support spring 2.5.x above. (works with 3.x, 4.x)
 
 spring-framework supported classes:
 - net.ttddyy.dsproxy.support.BeanNameProxyDataSource
