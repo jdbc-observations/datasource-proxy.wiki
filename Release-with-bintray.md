@@ -69,10 +69,10 @@ add "distributionManagement" to pom.xml
 ## Sign artifacts via REST API
 
 ```shell
-https://api.bintray.com/gpg/[MY_BINTRAY_USERNAME]/maven/[ARTIFACT_NAME]/versions/[VERSION_NUMBER]
-{
+curl -u [BINTRAY_USERNAME]:[BINTRAY_API_KEY] -X POST  -H "Content-Type: application/json" https://api.bintray.com/gpg/[BINTRAY_USERNAME]/maven/[ARTIFACT_NAME]/versions/[VERSION] -d '{
 "passphrase": "[GPG_PASS_PHRASE]"
 }
+'
 ```
 
 ## Sync artifacts to maven central
