@@ -2,11 +2,11 @@ Setting up local development environment for datasource-proxy.
 
 ## Requirement
 
-java5+ for runtime.
+java6+ for runtime.
 
-For development, JDK7 is required to be compatible with JDBC4.1 API(from java7).
+For development, JDK8 is required to be compatible with JDBC4.2 API(from java8).
 
-In compilation phase, target is set to 1.5, thus distribution(jar file) runs with java5+.
+In compilation phase, target is set to 1.6, thus distribution(jar file) runs with java5+.
 
 ---
 

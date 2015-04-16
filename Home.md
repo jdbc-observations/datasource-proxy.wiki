@@ -1,6 +1,6 @@
 Welcome to the datasource-proxy wiki!
 
-_[>> List of Pages][pages]_
+**[List of Pages][pages]**
 
 ---
 [pages]: https://github.com/ttddyy/datasource-proxy/wiki/_pages
