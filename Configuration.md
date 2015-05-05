@@ -73,9 +73,10 @@ public DataSource dataSource(DataSource actualDataSource) {
 |dataSource *(required)*| Reference to actual datasource resource.  ex: java:jdbc/global/myDS|
 |proxyName              | ProxyDataSource name|
 |logLevel               | Loglevel for commons-logging or slf4j. ex: DEBUG, INFO, etc.|
+|loggerName             | Name for logger. (since v1.3.1) |
 |listeners              | Fully qualified class name of `QueryExecutionListener` implementation class,or predefined values below. Can be comma delimited.|
 |queryTransformer       | Fully qualified class name of `QueryTransformer` implementation class. |
-|parameterTransformer   |Fully qualified class name of `ParameterTransformer` implementation class. |
+|parameterTransformer   | Fully qualified class name of `ParameterTransformer` implementation class. |
 
 
 **`listeners` parameter:**
