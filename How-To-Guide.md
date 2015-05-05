@@ -421,7 +421,7 @@ JNDI supports classes:
 
 - `net.ttddyy.dsproxy.support.jndi.ProxyDataSourceObjectFactory`
 
-see JNDI configuration detail on [Configuration](Configuration.md)
+see JNDI configuration detail on [Configuration](https://github.com/ttddyy/datasource-proxy/wiki/Configuration)
 
 ---
 
