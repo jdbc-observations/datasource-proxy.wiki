@@ -1,3 +1,5 @@
+- [v1.3.2](http://ttddyy.github.io/datasource-proxy/javadoc/v1.3.2/index.html)
+
 - [v1.3.1](http://ttddyy.github.io/datasource-proxy/javadoc/v1.3.1/index.html)
 
 - [v1.3](http://ttddyy.github.io/datasource-proxy/javadoc/v1.3/index.html)
