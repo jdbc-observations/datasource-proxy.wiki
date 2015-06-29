@@ -182,4 +182,8 @@ to publish javadoc only.
 > git add javddoc/v[VERSION]
 > git commit -m "..."
 > git push  # or git push origin gh-pages
+
+# update github javadoc wiki page
+#  https://github.com/ttddyy/datasource-proxy/wiki/Javadoc
+
 ```
