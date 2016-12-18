@@ -125,14 +125,14 @@ add "distributionManagement" to pom.xml
 > git config user.name "Tadaya Tsuyukubo"
 
 # first check with dry run
-> JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.7.0_07.jdk/Contents/Home mvn release:prepare -DdryRun=true
-> JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.7.0_07.jdk/Contents/Home mvn release:clean
+> ./mvnw release:prepare -DdryRun=true
+> ./mvnw release:clean
 
 # this will create commits in github
-> JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.7.0_07.jdk/Contents/Home mvn release:prepare
+> ./mvnw release:prepare
 
 # upload artifacts to sonatype
-> JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.7.0_07.jdk/Contents/Home mvn release:perform
+> ./mvnw release:perform
 ```
 
 **javadoc**
