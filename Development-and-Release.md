@@ -140,7 +140,7 @@ add "distributionManagement" to pom.xml
 
 **javadoc**
 ```shell
-> git checkout gh-pages
+> git checkout gh-pages  (may do "git pull --rebase")
 > cp -R target/apidocs javadoc/v[VERSION]
 > git add javddoc/v[VERSION]
 > git commit -m "..."
