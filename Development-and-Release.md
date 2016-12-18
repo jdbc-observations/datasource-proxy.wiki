@@ -128,6 +128,9 @@ add "distributionManagement" to pom.xml
 > ./mvnw release:prepare -DdryRun=true
 > ./mvnw release:clean
 
+# to try locally add "-DpushChanges=false" (this will not push to github)
+> ./mvnw release:prepare -DpushChanges=false
+
 # this will create commits in github
 > ./mvnw release:prepare
 
