@@ -135,7 +135,7 @@ add "distributionManagement" to pom.xml
 > ./mvnw release:prepare
 
 # upload artifacts to sonatype
-> ./mvnw release:perform
+> ./mvnw release:perform -s ~/.m2/settings-ttddyy.xml
 ```
 
 **javadoc**
