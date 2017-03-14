@@ -177,7 +177,7 @@ to publish javadoc only.
 
 # generate javadoc
 > git checkout [VERSION_TAG]
-> JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.7.0_07.jdk/Contents/Home mvn javadoc:javadoc
+> ./mvnw javadoc:javadoc
 
 # add javadoc to github pages
 > git checkout gh-pages
