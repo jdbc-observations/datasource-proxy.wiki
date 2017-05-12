@@ -1,6 +1,5 @@
 `SlowQueryListener` triggers callback when query execution exceeds specified threshold time.  
-For example, when 1 min is set as threshold to the query which takes 5 min to run,
-it will log the query when 1 min has passed while the query is still running.  
+For example, when 1 min is set to the threshold in a slow query logging listener and a query takes 5 min to run, it will log the query when 1 min has passed while the query is still running.  
 This is expected behavior; However, elapsed time in `ExecutionInfo` is not populated because it is still executing the query.
 
 
