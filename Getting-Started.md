@@ -1,3 +1,13 @@
+----
+**Documentation has moved to own html from wiki.**
+
+- [User Guide (Current Version)](http://ttddyy.github.io/datasource-proxy/docs/current/user-guide/index.html)
+- [User Guide (Snapshot)](http://ttddyy.github.io/datasource-proxy/docs/snapshot/user-guide/index.html)
+
+Leaving old wiki just for reference.
+
+----
+
 # Sample Configuration
 
 **Use Case:**
