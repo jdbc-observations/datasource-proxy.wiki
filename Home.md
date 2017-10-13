@@ -1,10 +1,11 @@
 Welcome to the datasource-proxy wiki!
 
-**_Documentation is moved to own html from wiki._**
-
 ### User Guide
   - [Current][current]
   - [Snapshot][snapshot]
+
+**_Documentation is moved to own html from wiki._**
+
 
 ----
 [pages]: https://github.com/ttddyy/datasource-proxy/wiki/_pages
