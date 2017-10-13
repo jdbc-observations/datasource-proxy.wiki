@@ -1,4 +1,4 @@
-- update wiki docs
+----
 **_Documentation has moved to own html from wiki._**
 
 - [Current User Guide](http://ttddyy.github.io/datasource-proxy/docs/current/user-guide/index.html)
