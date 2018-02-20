@@ -3,6 +3,8 @@
 
 ----
 
+- [v1.4.6](http://ttddyy.github.io/datasource-proxy/docs/1.4.6/api/index.html)
+
 - [v1.4.5](http://ttddyy.github.io/datasource-proxy/docs/1.4.5/api/index.html)
 
 - [v1.4.4](http://ttddyy.github.io/datasource-proxy/docs/1.4.4/api/index.html)
