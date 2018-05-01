@@ -2,6 +2,9 @@
 - [Snapshot](http://ttddyy.github.io/datasource-proxy/docs/snapshot/api/index.html)
 
 ----
+- [v1.4.9](http://ttddyy.github.io/datasource-proxy/docs/1.4.9/api/index.html)
+
+- [v1.4.8](http://ttddyy.github.io/datasource-proxy/docs/1.4.8/api/index.html)
 
 - [v1.4.7](http://ttddyy.github.io/datasource-proxy/docs/1.4.7/api/index.html)
 
