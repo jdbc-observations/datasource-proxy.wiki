@@ -3,6 +3,12 @@
 
 ----
 
+- [v1.4.9](http://ttddyy.github.io/datasource-proxy/docs/1.4.9/user-guide/index.html)
+
+- [v1.4.8](http://ttddyy.github.io/datasource-proxy/docs/1.4.8/user-guide/index.html)
+
+- [v1.4.7](http://ttddyy.github.io/datasource-proxy/docs/1.4.7/user-guide/index.html)
+
 - [v1.4.6](http://ttddyy.github.io/datasource-proxy/docs/1.4.6/user-guide/index.html)
 
 - [v1.4.5](http://ttddyy.github.io/datasource-proxy/docs/1.4.5/user-guide/index.html)
